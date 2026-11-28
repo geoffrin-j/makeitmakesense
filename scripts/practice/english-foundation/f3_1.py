@@ -1,0 +1,137 @@
+"""Foundation English 3.1 Ending and separating: practice bank.
+Run: python3 scripts/practice/english-foundation/f3_1.py"""
+import os, sys
+os.environ["BANK_COURSE"] = "english-foundation"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from bank import MC, W, ST, TAP, FIX, GRID, build
+
+CE, CL, CC = "capitals-end-marks", "commas-lists-openers", "commas-clauses"
+E, A, D = "easy", "average", "difficult"
+
+
+def m(topic, name, level, q, right, wrongs):
+    return MC(topic, name, level, q, [(right[0], True, right[1])] + [(t, False, f) for t, f in wrongs])
+
+
+QS = [
+    # MCQ
+    m(CE, "capital", E, "Which word needs a capital letter?",
+      ("tuesday", "Yes. Days of the week are proper nouns: Tuesday."),
+      [("spring", "Seasons stay lower case."), ("geography", "School subjects (other than languages) stay lower case."), ("river", "A general river is a common noun.")]),
+    m(CL, "list", E, "Which is punctuated correctly?",
+      ("We saw lions, zebras and giraffes.", "Yes. Commas between items, and before the last."),
+      [("We saw lions zebras and giraffes.", "The list needs commas."), ("We saw, lions, zebras and giraffes.", "No comma after saw."), ("We saw lions, zebras, and, giraffes.", "No comma after and.")]),
+    m(CE, "indirect", A, "Which is punctuated correctly?",
+      ("He asked where the station was.", "Yes. An indirect question is a statement: full stop."),
+      [("He asked where the station was?", "It reports a question but isn't one: full stop."),
+       ("He asked, where the station was.", "No comma is needed."),
+       ("he asked where the station was.", "Capital at the start.")]),
+    m(CC, "subject-verb", A, "Which sentence is punctuated correctly?",
+      ("The old woman at the bus stop smiled at me.", "Yes. No comma between the subject and its verb."),
+      [("The old woman at the bus stop, smiled at me.", "The comma splits the subject from smiled."),
+       ("The old woman, at the bus stop smiled at me.", "A single comma breaks up the subject."),
+       ("The old woman at the bus stop smiled, at me.", "No comma between the verb and the rest.")]),
+    m(CL, "address", D, "Which sentence shows that Maria is being spoken to?",
+      ("Don't worry, Maria, I'll help.", "Yes. Commas set off the name of the person addressed."),
+      [("Don't worry Maria I'll help.", "Without commas, Maria runs into the sentence."),
+       ("Don't worry Maria, I'll help.", "The name needs a comma on both sides here."),
+       ("Don't worry, Maria I'll help.", "A second comma is needed after Maria.")]),
+    m(CC, "pair", D, "Which sentence uses a pair of commas correctly?",
+      ("Mount Kilimanjaro, the highest mountain in Africa, is in Tanzania.", "Yes. Take out the middle part and the sentence still works."),
+      [("Mount Kilimanjaro, the highest mountain in Africa is in Tanzania.", "The second comma is missing."),
+       ("Mount Kilimanjaro the highest mountain, in Africa, is in Tanzania.", "The commas must surround the whole extra part."),
+       ("Mount Kilimanjaro, the highest mountain in Africa, is, in Tanzania.", "No comma between is and in Tanzania.")]),
+    # Tap
+    TAP(CE, "tap-capitals", E, "Tap the two words that need capital letters.",
+        "My cousin speaks [portuguese] and lives in [lisbon].",
+        "Portuguese (a language) and Lisbon (a place)."),
+    TAP(CE, "tap-no-capital", E, "Tap the two words that should NOT have capitals.",
+        "In the [Summer] we studied [Science] and French.",
+        "Seasons and science stay lower case; French (a language) keeps its capital."),
+    TAP(CL, "tap-list-comma", A, "Tap the comma that is wrong.",
+        "For the trip we need tents, sleeping bags, torches and[,] food.",
+        "No comma after and in a list. The other commas separate the list items."),
+    TAP(CC, "tap-split", A, "Tap the comma that splits a subject from its verb.",
+        "Everyone in the school hall[,] stood up when the head walked in, and the music stopped.",
+        "\"Everyone in the school hall\" is the subject of stood: no comma between them. The comma before and joins two main clauses, so it's correct."),
+    TAP(CC, "tap-missing-pair", D, "Tap the word after which the second comma of the pair is missing.",
+        "My sister, who works in Nairobi as a [nurse] is visiting next week.",
+        "The extra information is \"who works in Nairobi as a nurse\", so a comma goes after nurse: My sister, who works in Nairobi as a nurse, is visiting."),
+    TAP(CL, "tap-adjective-comma", D, "Tap the comma that shouldn't be there.",
+        "It was a cold, wet morning, and she wore her dark[,] blue coat.",
+        "Dark describes blue, so no comma. Cold, wet is right (cold and wet), and the comma before and joins two main clauses."),
+    # Sort
+    GRID(CE, "sort-capitals", E, "Capital or no capital?", ["Capital", "No capital"],
+         [("ramadan", 0), ("winter", 1), ("japanese", 0), ("history", 1)],
+         "Festivals and nationalities/languages take capitals; seasons and most subjects don't."),
+    GRID(CL, "sort-adjectives", A, "Should there be a comma between the adjectives?", ["Comma", "No comma"],
+         [("a long ___ tiring journey", 0), ("a pale ___ green wall", 1), ("a bright ___ cheerful room", 0), ("a big ___ old house", 1)],
+         "Long and tiring, bright and cheerful each describe the noun (comma). Pale describes green, and big old works as a unit (no comma)."),
+    GRID(CC, "sort-commas", D, "Is the comma correct?", ["Correct", "Wrong"],
+         [("When we arrived, the doors were locked.", 0), ("The doors were locked, when we arrived.", 1), ("She laughed, and then left.", 1), ("It rained, but we played on.", 0), ("My friend, a chef, cooked dinner.", 0)],
+         "Fronted subordinate clause: comma. Subordinate clause second: usually none. One subject with two verbs: no comma. Two main clauses + but: comma. A pair around extra information: correct."),
+    # Fix
+    FIX(CE, "fix-start", E, "Correct the capitals and end punctuation: \"my brother and i went to paris\"",
+        ["My brother and I went to Paris."], "Sentence start, I and Paris need capitals; end with a full stop.", marks=2),
+    FIX(CL, "fix-list", E, "Add the missing commas: \"I need eggs butter flour and sugar.\"",
+        ["I need eggs, butter, flour and sugar.", "I need eggs, butter, flour, and sugar."], "Commas between the list items."),
+    FIX(CL, "fix-yes", E, "Add the missing commas: \"Yes Dad I've finished.\"",
+        ["Yes, Dad, I've finished."], "A comma after Yes, and commas round Dad (the person addressed).", marks=2),
+    FIX(CC, "fix-fronted", A, "Add the missing comma: \"As soon as the whistle blew the players ran onto the pitch.\"",
+        ["As soon as the whistle blew, the players ran onto the pitch."], "The subordinate clause comes first, so a comma after it."),
+    FIX(CE, "fix-title", A, "Correct the capitals: \"we watched the lord of the rings on friday.\"",
+        ["We watched The Lord of the Rings on Friday."], "Sentence start, title main words (The Lord of the Rings) and Friday.", marks=2),
+    FIX(CC, "fix-subject-comma", A, "Remove the wrong comma: \"The girl with the green umbrella, waved at us.\"",
+        ["The girl with the green umbrella waved at us."], "Don't split the subject (the girl with the green umbrella) from its verb (waved)."),
+    FIX(CC, "fix-pair", D, "Add the missing comma: \"Our coach, who played for Ghana knows every trick.\"",
+        ["Our coach, who played for Ghana, knows every trick."], "Extra information needs a pair of commas."),
+    FIX(CL, "fix-opener-list", D, "Add all the missing commas: \"However we still need plates cups and a long thin knife.\"",
+        ["However, we still need plates, cups and a long, thin knife.", "However, we still need plates, cups, and a long, thin knife."], "However, (opener); plates, cups (list); long, thin (both describe the knife).", marks=3),
+    FIX(CE, "fix-indirect", D, "Correct the punctuation: \"She wanted to know whether we were coming?\"",
+        ["She wanted to know whether we were coming."], "It's an indirect question, so a full stop, not a question mark."),
+    # Short
+    W(CE, "short-capitals", "short", 2, E, "Explain why *French* has a capital letter but *maths* doesn't. [2]",
+      "French is the name of a language (or nationality), which is a proper noun, so it takes a capital.\nMaths is a general school subject, a common noun, so it stays lower case."),
+    W(CL, "short-grandma", "short", 2, A, "Explain how the comma changes the meaning of \"Let's eat, Grandma!\" compared with \"Let's eat Grandma!\" [2]",
+      "With the comma, Grandma is the person being spoken to, so she is being invited to eat.\nWithout it, Grandma becomes the object of eat, so it sounds as if she is the food."),
+    W(CC, "short-pair-test", "short", 3, D, "\"The library, which was built in 1920 is closing.\" Explain the mistake, how to test for it, and correct it. [3]",
+      "The extra information (which was built in 1920) needs a pair of commas, but the closing comma is missing.\nTest: take out the part between the commas; the sentence should still make sense (The library is closing).\nCorrect version: The library, which was built in 1920, is closing."),
+    # Writing
+    W(CE, "write-invite", "writing", 3, E, "Write a three-sentence invitation to a party. Include a day, a month and a place, with correct capitals and end punctuation. [3]",
+      "Writes three complete sentences of invitation.\nUses capital letters correctly for the day, month and place (and sentence starts).\nEnds each sentence with the correct punctuation mark."),
+    W(CL, "write-market", "writing", 4, A, "Describe a market in 3–4 sentences. Include a list, a pair of adjectives with a comma, an opening phrase followed by a comma, and someone being spoken to. [4]",
+      "Includes a correctly punctuated list.\nIncludes two adjectives correctly separated by a comma.\nIncludes an opening word or phrase followed by a comma.\nIncludes direct address with the name set off by commas."),
+    W(CC, "write-profile", "writing", 5, D, "Write a short profile (4–5 sentences) of a person you admire. Use a fronted subordinate clause, a pair of commas around extra information, and two main clauses joined with a conjunction. Avoid commas between subjects and verbs. [5]",
+      "Gives a clear profile of one person.\nUses a fronted subordinate clause followed by a comma.\nUses a pair of commas around extra information (e.g. a relative clause or a description).\nJoins two main clauses with a comma and a coordinating conjunction.\nNo comma splits a subject from its verb, and there are no comma splices."),
+    # Structured
+    ST(CE, "st-postcard", E,
+       "Read the postcard.\n\"dear ana, we are in rome. on monday we saw the colosseum. are you enjoying the summer\"",
+       [("tap", "Tap the five words that need a capital letter.", "[dear] [ana], we are in [rome]. [on] [monday] we saw the Colosseum.",
+         "Dear (start), Ana (name), Rome (place), On (sentence start), Monday (day).", 5),
+        ("mcq", "How should the last sentence end?",
+         [("With a question mark", True, "Yes. It's a direct question."), ("With a full stop", False, "It asks directly, so ?."), ("With an exclamation mark", False, "It's a question."), ("With a comma", False, "Sentences don't end with commas.")]),
+        ("Explain why *summer* does not need a capital letter.", 1,
+         "Summer is a season, and seasons are common nouns, so they stay lower case.")]),
+    ST(CL, "st-recipe", A,
+       "Read the recipe introduction.\n\"First you will need rice onions tomatoes and a large heavy pan. Chef Kemi says Yes it takes time but it's worth it.\"",
+       [("typed", "Rewrite the first sentence with all the commas it needs.",
+         [(None, ["First, you will need rice, onions, tomatoes and a large, heavy pan.", "First, you will need rice, onions, tomatoes, and a large, heavy pan."], "sentence")],
+         "First, (opener); rice, onions, tomatoes (list); large, heavy (two adjectives).", 3),
+        ("mcq", "Why is there no comma in \"a large heavy pan\" in a correct version?",
+         [("There should be one: large and heavy each describe the pan", True, "Yes. You could say large and heavy, so a comma goes between them."),
+          ("Because adjectives never take commas", False, "They do when each describes the noun separately."),
+          ("Because pan is short", False, "Length doesn't matter."),
+          ("Because it's at the end of the list", False, "The position in the list doesn't change the adjective rule.")]),
+        ("Explain where a comma is needed in \"Yes it takes time\" and why.", 2,
+         "A comma is needed after Yes: \"Yes, it takes time\".\nYes is an introductory word, so a comma separates it from the rest of the sentence.")]),
+    ST(CC, "st-report", D,
+       "Read the report.\n\"The new sports centre which opened last month, has a pool and a climbing wall. Although it is popular the opening hours are short and the prices, are high.\"",
+       [("tap", "Tap the two commas that are wrong.", "The new sports centre which opened last month[,] has a pool and a climbing wall. Although it is popular the opening hours are short and the prices[,] are high.",
+         "The first comma is the closing half of a pair whose opening comma (after centre) is missing; as it stands, it splits the subject from has. The second splits the prices from are.", 2),
+        ("typed", "Rewrite the first sentence correctly.", [(None, ["The new sports centre, which opened last month, has a pool and a climbing wall."], "sentence")],
+         "The relative clause is extra information, so it needs a pair of commas."),
+        ("Explain where a comma is missing in the second sentence and why.", 2,
+         "A comma is needed after popular: \"Although it is popular, the opening hours are short…\".\nThe subordinate clause (Although it is popular) comes first, so a comma separates it from the main clause.")]),
+]
+
+build("english-foundation", "ending-separating", QS)

@@ -1,0 +1,286 @@
+/* ---------- "Navy & yellow" ----------
+   Loaded after styles-paper.css (owner's choice, 2026-11-11: the old Paper colours looked dull).
+   Cream paper, deep navy ink, butter-yellow highlights, brighter subject colours, a bolder serif with a
+   handwritten accent word (Caveat) underlined in yellow. Dark: deep navy page, yellow as the site accent.
+   Same selectors as styles-paper.css, so these win by coming later. */
+
+:root[data-look="paper"] {
+  --bg: #fbf6ee;
+  --bg-deep: #f4ece0;
+  --surface: #fffdf9;
+  --surface-2: #f5eee3;
+  --card: #fffdf9;
+  --ink: #1d2a4a;
+  --text: #3a4560;
+  --muted: #6b7288;
+  --rule: rgba(29, 42, 74, 0.1);
+  --border: rgba(29, 42, 74, 0.14);
+  --topbar: rgba(251, 246, 238, 0.92);
+  --shadow: 0 1px 0 rgba(29, 42, 74, 0.04), 0 10px 28px rgba(29, 42, 74, 0.07);
+  --band: linear-gradient(115deg, #e6ecf8 0%, #f7f1e6 50%, #fbe7d3 100%);
+  /* Pages outside a course: navy. */
+  --accent: #22335e;
+  --accent-soft: rgba(59, 90, 168, 0.11);
+  --grad: #22335e;
+  --grad-ink: #fbf6ee;
+  --gold: #c9921f;
+  --script: #3b5aa8;
+
+  --yellow: #f3c55b;
+  --yellow-ink: #1d2a4a;
+  --yellow-soft: #fcebbd;
+  --blue-soft: #e5ebf7;
+  --peach-soft: #fbe8d6;
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+
+  /* Subjects: clearer, brighter versions of the same hues. */
+  --phy: #2c5aa8;
+  --phy-2: #4a7fd0;
+  --phy-soft: rgba(74, 127, 208, 0.12);
+  --phy-grad: #2c5aa8;
+  --phy-glow: rgba(74, 127, 208, 0.14);
+  --chem: #6a48b8;
+  --chem-2: #8a6bd0;
+  --chem-soft: rgba(138, 107, 208, 0.13);
+  --chem-grad: #6a48b8;
+  --chem-glow: rgba(138, 107, 208, 0.14);
+  --cs: #23735a;
+  --cs-2: #3f9877;
+  --cs-soft: rgba(63, 152, 119, 0.13);
+  --cs-grad: #23735a;
+  --cs-glow: rgba(63, 152, 119, 0.14);
+  --en: #b84a3c;
+  --en-2: #d46c50;
+  --en-soft: rgba(212, 108, 80, 0.12);
+  --en-grad: #b84a3c;
+  --en-glow: rgba(212, 108, 80, 0.14);
+  --rs: #0f766e;
+  --rs-2: #0e9488;
+  --rs-soft: rgba(15, 118, 110, 0.10);
+  --rs-grad: linear-gradient(120deg, #0f6b64 0%, #13897d 100%);
+  --rs-glow: rgba(15, 118, 110, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-look="paper"]:not([data-theme="light"]) {
+    --bg: #10182b;
+    --bg-deep: #0c1322;
+    --surface: #18223a;
+    --surface-2: #1e2a46;
+    --card: #18223a;
+    --ink: #f6efe4;
+    --text: #d8d4cc;
+    --muted: #a3aabd;
+    --rule: rgba(246, 239, 228, 0.08);
+    --border: rgba(246, 239, 228, 0.14);
+    --topbar: rgba(16, 24, 43, 0.92);
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --band: linear-gradient(115deg, #17233f 0%, #141d33 50%, #2a2433 100%);
+    --accent: #f3c55b;
+    --accent-soft: rgba(243, 197, 91, 0.14);
+    --grad: #f3c55b;
+    --grad-ink: #10182b;
+    --gold: #f3c55b;
+    --script: #ffd98a;
+    --yellow: #f3c55b;
+    --yellow-ink: #10182b;
+    --yellow-soft: rgba(243, 197, 91, 0.16);
+    --blue-soft: #1c2847;
+    --peach-soft: #2a2534;
+    --phy-grad: linear-gradient(120deg, #3a64ad 0%, #4f7fc6 100%);
+    --chem-grad: linear-gradient(120deg, #6a4bb0 0%, #8463c4 100%);
+    --cs-grad: linear-gradient(120deg, #2b7458 0%, #3f8f6d 100%);
+    --en-grad: linear-gradient(120deg, #a8483c 0%, #c2604a 100%);
+    --rs-grad: linear-gradient(120deg, #0f6b64 0%, #148a7e 100%);
+  }
+}
+:root[data-look="paper"][data-theme="dark"] {
+  --bg: #10182b;
+  --bg-deep: #0c1322;
+  --surface: #18223a;
+  --surface-2: #1e2a46;
+  --card: #18223a;
+  --ink: #f6efe4;
+  --text: #d8d4cc;
+  --muted: #a3aabd;
+  --rule: rgba(246, 239, 228, 0.08);
+  --border: rgba(246, 239, 228, 0.14);
+  --topbar: rgba(16, 24, 43, 0.92);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --band: linear-gradient(115deg, #17233f 0%, #141d33 50%, #2a2433 100%);
+  --accent: #f3c55b;
+  --accent-soft: rgba(243, 197, 91, 0.14);
+  --grad: #f3c55b;
+  --grad-ink: #10182b;
+  --gold: #f3c55b;
+  --script: #ffd98a;
+  --yellow: #f3c55b;
+  --yellow-ink: #10182b;
+  --yellow-soft: rgba(243, 197, 91, 0.16);
+  --blue-soft: #1c2847;
+  --peach-soft: #2a2534;
+  --phy-grad: linear-gradient(120deg, #3a64ad 0%, #4f7fc6 100%);
+  --chem-grad: linear-gradient(120deg, #6a4bb0 0%, #8463c4 100%);
+  --cs-grad: linear-gradient(120deg, #2b7458 0%, #3f8f6d 100%);
+  --en-grad: linear-gradient(120deg, #a8483c 0%, #c2604a 100%);
+  --rs-grad: linear-gradient(120deg, #0f6b64 0%, #148a7e 100%);
+}
+
+/* Bolder serif headings. */
+[data-look="paper"] h1,
+[data-look="paper"] h2,
+[data-look="paper"] .hero-title {
+  font-weight: 650;
+  color: var(--ink);
+}
+/* The wordmark's second half: plain coloured italic, not a gradient. */
+[data-look="paper"] .wordmark .grad-text {
+  background: none;
+  color: var(--script);
+  -webkit-text-fill-color: currentColor;
+}
+/* The headline's accent words: handwritten, in the page's colour, underlined in yellow. */
+[data-look="paper"] .hero-title .grad-text {
+  position: relative;
+  display: inline-block;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--script);
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.22em;
+  line-height: 0.9;
+  padding: 0 0.06em 0.1em;
+}
+[data-look="paper"] .subject-physics .hero-title .grad-text,
+[data-look="paper"] .subject-chemistry .hero-title .grad-text,
+[data-look="paper"] .subject-computer-science .hero-title .grad-text,
+[data-look="paper"] .subject-english .hero-title .grad-text {
+  color: var(--accent);
+}
+[data-look="paper"] .hero-title .grad-text::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C50 4 120 2 197 7' fill='none' stroke='%23f3c55b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+/* Small labels: a butter-yellow tag. */
+[data-look="paper"] .home .hero .eyebrow,
+[data-look="paper"] .hero .pill {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  color: var(--ink);
+  border: 0;
+}
+[data-look="paper"] .hero .pill::before {
+  background: var(--yellow) !important;
+}
+[data-look="paper"] .chip {
+  background: var(--yellow-soft);
+  color: var(--ink);
+}
+
+/* Solid buttons, no gradients. */
+[data-look="paper"] .btn:not(.btn-quiet):not(.btn-text):not(.btn-danger) {
+  background: var(--grad);
+  color: var(--grad-ink);
+}
+
+/* Home: a wider page, with the picture beside the headline. */
+.shell.is-wide {
+  max-width: 64rem;
+}
+.home-hero {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .home-hero {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+  }
+}
+.home-art {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+.home-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ha-blob {
+  fill: var(--blue-soft);
+}
+.ha-blob-2 {
+  fill: var(--yellow-soft);
+}
+.ha-sparks path {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.ha-note {
+  font-family: var(--font-script);
+  font-size: 30px;
+  font-weight: 600;
+  fill: var(--ink);
+  transform: rotate(-8deg);
+  transform-origin: 48px 60px;
+}
+.ha-note-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ha-bubble-light {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.ha-bubble-dark {
+  fill: var(--accent);
+}
+.ha-bubble-yellow {
+  fill: var(--yellow);
+}
+.ha-label,
+.ha-label-dark,
+.ha-label-yellow {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.ha-label-dark {
+  fill: var(--grad-ink);
+}
+.ha-label-yellow {
+  fill: var(--yellow-ink);
+  font-size: 18px;
+}
+.is-wide .course-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.is-wide .home-hero .hero-title {
+  max-width: 14ch;
+}
+.home-hero .eyebrow {
+  margin-bottom: 0.9rem;
+}
+.home-hero .hero-sub {
+  margin-top: 1rem;
+}

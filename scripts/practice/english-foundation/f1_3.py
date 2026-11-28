@@ -1,0 +1,190 @@
+"""Foundation English 1.3 Spelling: practice bank.
+Run: python3 scripts/practice/english-foundation/f1_3.py"""
+import os, sys
+os.environ["BANK_COURSE"] = "english-foundation"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from bank import MC, W, ST, TAP, FIX, GRID, build
+
+PL, AE, HO, TS, SS = "plurals", "adding-endings", "homophones", "tricky-spellings", "spelling-strategies"
+E, A, D = "easy", "average", "difficult"
+
+
+def m(topic, name, level, q, right, wrongs):
+    return MC(topic, name, level, q, [(right[0], True, right[1])] + [(t, False, f) for t, f in wrongs])
+
+
+QS = [
+    # ---------------- MCQ ----------------
+    m(PL, "boxes", E, "What is the plural of *box*?",
+      ("boxes", "Yes. Words ending in x add -es."),
+      [("boxs", "Say it: box-es has an extra syllable, so it needs -es."),
+       ("box's", "An apostrophe never makes a plural."),
+       ("boxies", "Only consonant + y changes to -ies.")]),
+    m(HO, "too", E, "\"I'd like to come ___.\" Which word fits?",
+      ("too", "Yes. Too means also here."),
+      [("to", "To shows direction or goes before a verb (to come). At the end you need too (also)."),
+       ("two", "Two is the number 2.")]),
+    m(TS, "friend", E, "Which spelling is correct?",
+      ("friend", "Yes. A fri-end is a friend to the end."),
+      [("freind", "The i comes first: fri-end."), ("frend", "There's a silent i: friend."), ("friand", "The ending is -end.")]),
+    m(AE, "swimmer", A, "swim + -er = ?",
+      ("swimmer", "Yes. One short vowel + one consonant, and -er starts with a vowel: double the m."),
+      [("swimer", "Swim ends in one short vowel + one consonant, so the m doubles."),
+       ("swimmor", "The person who does it here takes -er."),
+       ("swimmerr", "Only the m doubles; the ending stays -er.")]),
+    m(PL, "leaves", A, "What is the plural of *leaf*?",
+      ("leaves", "Yes. Leaf is one of the -f → -ves words."),
+      [("leafs", "Some -f words just add -s (roofs), but leaf changes: leaves."),
+       ("leafes", "Leaf changes its f to v: leaves."),
+       ("leavs", "It's -ves: leaves.")]),
+    m(HO, "whose", A, "\"___ bag is this?\" Which word fits?",
+      ("Whose", "Yes. It asks who the bag belongs to."),
+      [("Who's", "Expand it: \"Who is bag is this?\" doesn't work. Who's = who is or who has."),
+       ("Whos", "That isn't a word."),
+       ("Who'se", "That isn't a word.")]),
+    m(AE, "cancelled", D, "Which is the British spelling?",
+      ("cancelled", "Yes. In British spelling a final l doubles before -ed: cancelled, travelled."),
+      [("canceled", "That's the American spelling. This course follows British spelling, as Cambridge papers do."),
+       ("cancelld", "The ending is -ed in full."),
+       ("cancellled", "Only one extra l is added.")]),
+    m(TS, "accommodation", D, "Which spelling is correct?",
+      ("accommodation", "Yes. It accommodates two c's and two m's."),
+      [("accomodation", "It needs two m's as well as two c's."),
+       ("acommodation", "It needs two c's at the start."),
+       ("accommadation", "The vowel after mm is o: accom-mo-da-tion.")]),
+    m(HO, "practice", D, "Which sentence uses *practice* and *practise* correctly?",
+      ("The team needs more practice, so they will practise on Monday.", "Yes. Practice is the noun (more practice); practise is the verb (they will practise)."),
+      [("The team needs more practise, so they will practice on Monday.", "The other way round: the noun has a c, the verb an s."),
+       ("The team needs more practice, so they will practice on Monday.", "The second one is a verb, so in British spelling it's practise."),
+       ("The team needs more practise, so they will practise on Monday.", "The first one is a noun (more practice), spelt with a c.")]),
+
+    # ---------------- Tap ----------------
+    TAP(HO, "tap-here", E, "Tap the word that is the wrong homophone.",
+        "I can [here] the rain on the roof.",
+        "You hear with your ear: \"I can hear the rain.\" Here means this place."),
+    TAP(PL, "tap-plurals", E, "Tap the two plurals that are spelt wrongly.",
+        "The [babys] played with their [toies] all morning.",
+        "Baby (consonant + y) → babies; toy (vowel + y) → toys."),
+    TAP(TS, "tap-misspelt", A, "Tap the three misspelt words.",
+        "We [recieved] a [wierd] letter on [Wensday].",
+        "Received (ei after c), weird (an exception to i before e), Wednesday (Wed-nes-day)."),
+    TAP(AE, "tap-verbs", A, "Tap the two wrongly spelt verbs.",
+        "He [planed] the trip, and [writting] the packing list took an hour.",
+        "Plan + ed doubles the n: planned (planed means smoothed wood). Write drops its e and doesn't double: writing."),
+    TAP(HO, "tap-weather", D, "Tap the three wrong homophones.",
+        "The [whether] was bad, so we took a [brake] and waited for the storm to [past].",
+        "Weather (rain and sun), break (a rest), pass (the verb: the storm will pass)."),
+    TAP(SS, "tap-spellcheck", D, "Spellcheck found nothing wrong here. Tap the three wrong words.",
+        "I [new] the [rode] home, but I [defiantly] got lost.",
+        "Knew, road and definitely. Each mistake is a real word, which is why spellcheck missed them."),
+
+    # ---------------- Sort / tick tables ----------------
+    GRID(PL, "sort-rules", E, "How does each word make its plural?", ["add -s", "add -es", "-y → -ies", "-f → -ves"],
+         [("dog", 0), ("church", 1), ("city", 2), ("wolf", 3), ("toy", 0)],
+         "dogs, churches, cities, wolves, toys (vowel + y just adds -s)."),
+    GRID(HO, "sort-there", E, "Which word fills each gap?", ["their", "there", "they're"],
+         [("___ coats are wet.", 0), ("Put it over ___.", 1), ("___ late again.", 2), ("Is ___ any milk left?", 1)],
+         "Their coats (belonging), over there (place), they're late (they are), is there (place/existence)."),
+    GRID(AE, "sort-endings", A, "Which rule do you use?", ["Drop the e", "Double the consonant", "y → i", "Just add it"],
+         [("shine + ing", 0), ("plan + ed", 1), ("carry + er", 2), ("play + ing", 3), ("slow + est", 3)],
+         "shining, planned, carrier, playing, slowest (slow ends in two letters ow, so nothing doubles)."),
+    GRID(TS, "sort-silent", A, "Which letter is silent in each word?", ["k", "w", "b", "h"],
+         [("knowledge", 0), ("wrist", 1), ("climb", 2), ("honest", 3)],
+         "Knowledge (silent k), wrist (silent w), climb (silent b), honest (silent h)."),
+    GRID(HO, "sort-affect", D, "Affect or effect?", ["affect", "effect"],
+         [("The rain will ___ the match.", 0), ("The ___ was immediate.", 1), ("Sad music can ___ your mood.", 0), ("The film's special ___s were amazing.", 1)],
+         "Affect is the verb (will affect, can affect); effect is the noun (the effect, special effects)."),
+    GRID(PL, "sort-plural-types", D, "How does each word make its plural?", ["add -s", "add -es", "changes the word", "no change"],
+         [("piano", 0), ("potato", 1), ("tooth", 2), ("sheep", 3), ("crisis", 2)],
+         "pianos, potatoes, teeth, sheep, crises (a Greek plural: the word itself changes)."),
+
+    # ---------------- Correct it ----------------
+    FIX(PL, "fix-foxes", E, "Correct the plurals: \"Two foxs ran past the bushs.\"",
+        ["Two foxes ran past the bushes."], "Fox and bush end in x and sh, so they add -es.", marks=2),
+    FIX(HO, "fix-its", E, "Correct the homophones: \"Its raining, so bring you're coat.\"",
+        ["It's raining, so bring your coat."], "It's = it is; your coat (belonging).", marks=2),
+    FIX(AE, "fix-making", E, "Correct the spelling: \"We were makeing a cake.\"",
+        ["We were making a cake."], "Make drops its e before -ing: making."),
+    FIX(AE, "fix-studied", A, "Correct the spellings: \"She studyed hard and felt happyer afterwards.\"",
+        ["She studied hard and felt happier afterwards."], "Consonant + y changes to i: studied, happier.", marks=2),
+    FIX(TS, "fix-friend", A, "Correct the spellings: \"My freind was embarased.\"",
+        ["My friend was embarrassed."], "Friend (fri-end); embarrassed has two r's and two s's.", marks=2),
+    FIX(HO, "fix-whose", A, "Correct the sentence: \"Who's turn is it to wash the dishs?\"",
+        ["Whose turn is it to wash the dishes?"], "Whose shows belonging (who is turn doesn't work); dish adds -es.", marks=2),
+    FIX(AE, "fix-beginning", D, "Correct the two spelling mistakes: \"We travelled to the begining of the trail and prefered the view from there.\"",
+        ["We travelled to the beginning of the trail and preferred the view from there."],
+        "Be-GIN and pre-FER are stressed on the last syllable, so the consonant doubles: beginning, preferred. Travelled is already correct British spelling.", marks=2),
+    FIX(TS, "fix-government", D, "Correct the three spelling mistakes: \"The goverment's enviroment report was definately late.\"",
+        ["The government's environment report was definitely late."],
+        "Govern + ment = government; env-iron-ment; definitely (finite).", marks=3),
+    FIX(PL, "fix-thieves", D, "Correct the three plurals: \"The thiefs took the knifes and the potatos.\"",
+        ["The thieves took the knives and the potatoes."],
+        "Thief → thieves and knife → knives (-f/-fe → -ves); potato → potatoes.", marks=3),
+
+    # ---------------- Short answers ----------------
+    W(PL, "short-churches", "short", 2, E, "Explain why the plural of *church* is \"churches\", not \"churchs\". [2]",
+      "Church ends in ch.\nWords ending in s, ss, sh, ch, x or z add -es, because the plural has an extra syllable (church-es)."),
+    W(HO, "short-there", "short", 3, A, "Explain how to decide between *there*, *their* and *they're*. [3]",
+      "There is a place or shows something exists (over there, there is), and it contains the word here.\nTheir shows belonging (their bags).\nThey're is short for they are: if \"they are\" fits the sentence, use they're."),
+    W(AE, "short-forgetting", "short", 3, D, "Explain why *forgetting* doubles the t but *visiting* does not. [3]",
+      "Both words end in one vowel + t, and -ing starts with a vowel.\nForget is stressed on its last syllable (for-GET), so the t doubles.\nVisit is stressed on its first syllable (VIS-it), so the t doesn't double."),
+
+    # ---------------- Writing ----------------
+    W(SS, "write-weekend", "writing", 3, E, "Write three sentences about your weekend. Then proofread them slowly and note any spelling you corrected. [3]",
+      "Writes three complete sentences about the weekend.\nSpells the words correctly, including any plurals and endings used.\nShows proofreading: notes at least one check or correction (or states that each word was checked)."),
+    W(HO, "write-trip", "writing", 4, A, "Write a short paragraph (4–5 sentences) about a trip with friends. Use each of these correctly: *their*, *there*, *they're*, *your* and *it's*. [4]",
+      "Writes 4–5 connected sentences about a trip.\nUses their, there and they're each correctly.\nUses your and it's correctly.\nThe rest of the paragraph is accurately spelt and punctuated."),
+    W(TS, "write-advice", "writing", 5, D, "Write a paragraph (5–6 sentences) giving advice to a younger student on how to improve their spelling. Describe at least three strategies. [5]",
+      "Describes at least three different spelling strategies (e.g. look–say–cover–write–check, syllables, mnemonics, word families, rules).\nExplains how or when each strategy helps.\nGives at least one example word.\nWritten as advice for a younger reader (clear, encouraging, direct).\nAccurate spelling and punctuation throughout."),
+
+    # ---------------- Structured ----------------
+    ST(PL, "st-farm", E,
+       "Read the passage.\n\"The farmer counted his sheep, three calfs and a dozen goats. Two foxs had been seen near the fence.\"",
+       [("tap", "Tap the two plurals that are spelt wrongly.", "The farmer counted his sheep, three [calfs] and a dozen goats. Two [foxs] had been seen near the fence.",
+         "Calf → calves (-f → -ves); fox → foxes (ends in x).", 2),
+        ("typed", "Write the correct plural of *calf*.", [(None, ["calves"], "text")], "Calf follows the -f → -ves pattern: calves."),
+        ("mcq", "Why is *sheep* not changed in the passage?",
+         [("Sheep is the same in the singular and the plural", True, "Yes. One sheep, two sheep (like deer and fish)."),
+          ("The farmer has only one sheep", False, "It could be many: sheep doesn't change."),
+          ("It should be sheeps", False, "Sheeps isn't a word."),
+          ("It should be sheepes", False, "Sheep has no plural ending.")])]),
+    ST(HO, "st-storm", A,
+       "Read the passage.\n\"Their was a storm last night. The wind shook the house, and it's windows rattled. We were to scared to sleep.\"",
+       [("tap", "Tap the three wrong homophones.", "[Their] was a storm last night. The wind shook the house, and [it's] windows rattled. We were [to] scared to sleep.",
+         "There was (place/existence), its windows (belonging), too scared (excessively).", 3),
+        ("typed", "Rewrite the first sentence correctly.", [(None, ["There was a storm last night."], "sentence")],
+         "There was a storm last night."),
+        ("Explain the difference between *its* and *it's*, using the passage.", 2,
+         "It's is short for it is (or it has).\nIts shows belonging, like his, so the windows belonging to the house are its windows.")]),
+    ST(AE, "st-museum", D,
+       "Read the passage.\n\"Yesterday we visitted the museum. The guide was really helpfull and we definately learned alot about the city's past.\"",
+       [("tap", "Tap the four misspelt words.", "Yesterday we [visitted] the museum. The guide was really [helpfull] and we [definately] learned [alot] about the city's past.",
+         "visited, helpful, definitely, a lot (always two words).", 4),
+        ("typed", "Rewrite the second sentence correctly.",
+         [(None, ["The guide was really helpful and we definitely learned a lot about the city's past.", "The guide was really helpful and we definitely learnt a lot about the city's past."], "sentence")],
+         "The guide was really helpful and we definitely learned (or learnt) a lot about the city's past."),
+        ("Explain why *visited* has only one t.", 2,
+         "Visit is stressed on its first syllable (VIS-it).\nThe final consonant only doubles when the last syllable is stressed, so you just add -ed: visited.")]),
+]
+
+# ---------------- Word endings that sound alike ----------------
+WE = "word-endings"
+QS += [
+    m(WE, "station", E, "Which spelling is correct?",
+      ("station", "Yes. -tion is the most common \"shun\" ending."),
+      [("stasion", "The usual \"shun\" ending is -tion."), ("staytion", "The vowel sound is spelt a: station."), ("stashun", "\"shun\" is never spelt -shun.")]),
+    m(WE, "magician", A, "A person who performs magic is a ___.",
+      ("magician", "Yes. A person linked to a word ending in c takes -cian."),
+      [("magition", "People from a c root take -cian."), ("magisian", "The c from magic stays: -cian."), ("magicion", "The ending is -cian.")]),
+    m(WE, "through", D, "\"We walked ___ the forest.\" Which spelling is correct?",
+      ("through", "Yes. Through (oo sound) is one of the -ough words."),
+      [("threw", "Threw is the past of throw."), ("thorough", "Thorough means careful and complete."), ("throgh", "The ending is -ough: through.")]),
+    FIX(WE, "fix-dangerous", E, "Correct the spelling: \"The road was dangerus.\"",
+        [["The road was dangerous."]], "Dangerous ends in -ous."),
+    FIX(WE, "fix-permission", A, "Correct the spelling: \"I asked for permition to leave.\"",
+        [["I asked for permission to leave."]], "Permit → permission: a -mit root takes -ssion."),
+    FIX(WE, "fix-separate", D, "Correct the two spellings: \"We kept the books in seperate piles in the libary.\"",
+        [["We kept the books in separate piles in the library."]], "Separate (think separation); library (lib-ra-ry).", marks=2),
+]
+
+build("english-foundation", "spelling", QS)
